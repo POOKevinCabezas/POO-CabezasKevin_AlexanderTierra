@@ -1,4 +1,4 @@
-package ec.edu.epn.poo.lab6;
+package ec.edu.epn.poo.lab7;
 
 public class PruebaProducto {
     static int ok = 0;
@@ -15,7 +15,7 @@ public class PruebaProducto {
     }
 
     public static void main(String[] args) {
-        Producto c = new Producto("Cuaderno", 2.50, 10);
+        ProductoFisico c = new ProductoFisico("Cuaderno", 2.50, 10);
 
         verificar("1. vender(3) devuelve true", c.vender(3));
         verificar("2. el stock baja a 7", c.getStock() == 7);
@@ -27,19 +27,22 @@ public class PruebaProducto {
         verificar("5. vender(0) devuelve false", !c.vender(0));
         verificar("6. vender(-2) devuelve false", !c.vender(-2));
 
-        // TODO 2: casos 7 y 8. setPrecio(-1) devuelve false y el precio sigue en 2.50
+        // TODO 2: casos 7 y 8. setPrecio(-1) devuelve false
+        //         y el precio sigue en 2.50
         verificar("7. setPrecio(-1) devuelve false", !c.setPrecio(-1));
         verificar("8. el precio sigue en 2.50", c.getPrecio() == 2.50);
 
-        // TODO 3: casos 9 y 10. new Producto("Regla", 1.20) nace con stock 0 y isAgotado() es true
-        Producto r = new Producto("Regla", 1.20);
+        // TODO 3: casos 9 y 10. new ProductoFisico("Regla", 1.20) nace con
+        //         stock 0 y isAgotado() es true
+        ProductoFisico r = new ProductoFisico("Regla", 1.20);
         verificar("9. la regla nace con stock 0", r.getStock() == 0);
         verificar("10. la regla está agotada", r.isAgotado());
 
-        // TODO 4: caso 11. un stock negativo en el constructor lanza IllegalArgumentException
+        // TODO 4: caso 11. un stock negativo en el constructor
+        //         lanza IllegalArgumentException
         boolean lanzo = false;
         try {
-            new Producto("Lápiz", 0.30, -5);
+            new ProductoFisico("Lápiz", 0.30, -5);
         } catch (IllegalArgumentException e) {
             lanzo = true;
         }

@@ -1,0 +1,57 @@
+package ec.edu.epn.poo.lab7;
+ 
+import java.util.Locale;
+ 
+// Lab S7 · Parte VI: lo que solo tienen los productos físicos (el stock)
+public class ProductoFisico extends Producto {
+    private int stock;
+ 
+    public ProductoFisico(String nombre, double precio, int stock) {
+        super(nombre, precio);               // el padre valida el precio
+        if (stock < 0) {                     // el hijo valida el stock
+            throw new IllegalArgumentException("Stock inválido: " + stock);
+        }
+        this.stock = stock;
+    }
+ 
+    public ProductoFisico(String nombre, double precio) {
+        this(nombre, precio, 0);             // sin stock inicial
+    }
+ 
+    public int getStock() {
+        return stock;
+    }
+ 
+    public boolean reponer(int cantidad) {
+        if (cantidad <= 0) {
+            return false;
+        }
+        stock += cantidad;
+        return true;
+    }
+ 
+    @Override
+    public boolean vender(int cantidad) {
+        if (cantidad <= 0 || cantidad > stock) {
+            return false;
+        }
+        stock -= cantidad;
+        return true;
+    }
+ 
+    @Override
+    public boolean isAgotado() {
+        return stock == 0;
+    }
+ 
+    @Override
+    public String getDisponibilidad() {
+        return String.valueOf(stock);
+    }
+ 
+    @Override
+    public String toString() {
+        return String.format(Locale.US, "%s ($%.2f, stock %d)",
+                getNombre(), getPrecio(), stock);
+    }
+}
